@@ -118,6 +118,5 @@
       ctx.globalAlpha = u; ctx.drawImage(ara2, 0, 0, W, H); ctx.globalAlpha = 1;
     } else ciz(ctx, simdi, 1);
     zaman(ctx, h, simdi);
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; yazi(ctx, 'Üç boyutlu model. Haftalar döllenmeden sayılır;', 26, Y - 38, 12.5, 400, 'rgba(255,230,216,0.80)', 0.8); yazi(ctx, 'gebelik haftası 2 fazladır.', 26, Y - 22, 12.5, 400, 'rgba(255,230,216,0.80)', 0.8);
   });
 })();
