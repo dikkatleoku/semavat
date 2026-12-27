@@ -1,1 +1,1 @@
-https://meaningshare.github.io/lise-ders/
+https://dikkatleoku.github.io/lise-ders/
