@@ -131,5 +131,5 @@ Sahne.yildizlar = function (tohum, n) {
   return l;
 };
 
-// mr-ders'ten alınan görseller (manyetik-alan.js, gunes-ruzgari.js) iki dillidir; bu sunumda Türkçesi seçilir.
+// mr-ders'ten alınan görseller (manyetik-alan.js, gunes-ruzgari.js, proton.js) iki dillidir; bu sunumda Türkçesi seçilir.
 window.manaL = function (tr) { return Array.isArray(tr) ? tr[0] : tr; };
