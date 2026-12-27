@@ -36,11 +36,11 @@ def bag(k,a,b):
         p=bez([a,a*.4+o*.6,o*.6+b*.4,b],[max(0,(i-.4)/n),i/n,min(1,(i+.4)/n)]); t=norm(p[2]-p[0]+1e-6); y=np.cos(np.pi*i)*norm(np.cross(t,(0,1,.2))); y=norm(y-t*(y@t)); F=np.stack([t,y,np.cross(t,y)]); l.append(orn(AA[k],F.T,p[1]))
     return l
 # kesecik: iki katlı lipit zarı, önü açık; içinde taşınan proteinler
-RO,RI=196.,157.
+RO,RI=196.,157.; BAK=norm((.30,-.92,.12))                       # BAK: zarın bize açık olan yanı
 def kesecik():
     f='kesecik.npz'
     if os.path.exists(f): d=np.load(f); return d['x'],d['r'],d['c']
-    LL=lipitler(kuy=(.80,.74,.60),bas=(.80,.50,.56),tohum=9); g=np.random.default_rng(4); X=[];R=[];C=[]; bak_=norm((.28,-.86,-.30))
+    LL=lipitler(kuy=(.80,.74,.60),bas=(.80,.50,.56),tohum=9); g=np.random.default_rng(4); X=[];R=[];C=[]; bak_=BAK
     for RR,yn in((RO,1),(RI,-1)):
         n=int(4*np.pi*RR**2/60)
         for i in range(n):
@@ -54,21 +54,22 @@ def kesecik():
 kx,kr,kc=kesecik(); KES=kure(kx,kr,kc)
 KA=takim(); g=np.random.default_rng(8); ICI=[];DISI=[]
 sicak=[(1.75,1.10,.75),(1.6,1.35,.75),(1.5,.95,1.1),(.95,1.3,1.4)]
-for _ in range(9000):
-    if len(ICI)>=26: break
-    k=g.choice([0,1,3,4,4,8,8]); r=KA[k][1]*.78; p=g.normal(size=3); p=norm(p)*(RI-20-r)*g.random()**.4
-    if RI-20-r>0 and all(np.linalg.norm(p-q[1])>.86*(r+q[2]) for q in ICI): ICI.append((k,p,r,donrast(g),sicak[g.integers(4)]))
+for _ in range(60000):
+    if len(ICI)>=110: break
+    k=g.choice([0,1,3,4,4,8,8]); r=KA[k][1]*.78; p=g.normal(size=3); p=norm(p)*(RI-18-r)*g.random()**.4
+    if RI-18-r>0 and all(np.linalg.norm(p-q[1])>.74*(r+q[2]) for q in ICI): ICI.append((k,p,r,donrast(g),sicak[g.integers(4)]))
+if __name__=='__main__': print('kesecikteki protein',len(ICI))
 for _ in range(4000):
     if len(DISI)>=46: break
     u=norm(g.normal(size=3)); 
-    if u@norm((.28,-.86,-.30))>.70 or u@np.array((.1,0,-1))>.93: continue
+    if u@BAK>.70 or u@np.array((.1,0,-1))>.93: continue
     k=g.choice([4,8,8,8]); r=KA[k][1]*.7
     if all(np.linalg.norm(u*(RO+r*.6)-q[1])>.9*(r+q[2]) for q in DISI): DISI.append((k,u*(RO+r*.55),r,donrast(g),[(.7,1.15,.95),(.95,.9,1.3),(1.2,1.0,.7)][g.integers(3)]))
 # arka plan: 8 adımda tam bir desen boyu kayar, böylece görüntü kesintisiz döner
 PER=ADIM*BOY; CEV=[]
 for _ in range(60000):
-    if len(CEV)>=58: break
-    y=g.uniform(190,1250); p=np.array((g.uniform(0,PER),y,g.uniform(-330-y*.12,560+y*.2))); k=g.choice(len(KA),p=np.array([.14,.13,.12,.12,.14,.08,.05,.05,.07,.10])); r=KA[k][1]*.8
+    if len(CEV)>=72: break
+    y=g.uniform(300,1300); p=np.array((g.uniform(0,PER),y,g.uniform(-60-y*.18,860+y*.2))); k=g.choice(len(KA),p=np.array([.14,.13,.12,.12,.14,.08,.05,.05,.07,.10])); r=KA[k][1]*.8
     if abs(p[1]-560)<130+r and abs(p[2]+150)<130+r: continue
     if abs(p[1]-900)<130+r and abs(p[2]-430)<130+r: continue
     if all(np.linalg.norm(p-q[1]-np.array((s_*PER,0,0)))>.85*(r+q[2]) for q in CEV for s_ in(-1,0,1)): CEV.append((k,p,r,donrast(g),g.normal(size=3),g.uniform(0,6.28,3),g.integers(1,3,3)))
@@ -102,10 +103,10 @@ def kare(t,ss=2,w=1440,h=792,**kw):
         o=np.array([np.sin(a*ks[i]+fa[i]) for i in range(3)])*8
         for s_ in range(-3,4):
             x=p[0]-kam+s_*PER
-            if abs(x)>(1000+p[1])*.62+90: continue
+            if abs(x)>(1420+p[1])*.5+90: continue
             l.append(orn(KA[k][0],eks(ex,.22*np.sin(a+fa[0]))@R,np.array((x,p[1],p[2]))+o))
-    goz=(120+40*np.sin(a),-1090,390+18*np.cos(a)); he=(10,0,318)
-    P_=dict(z0=1010,zl=560,gr=430,gm=(0,20,320),vb=420,vm=(0,60,310),vn=144,lc=(2.05,1.93,1.74),L=norm((-.40,-.92,.52)),Lr=norm((.85,.3,.1)),sis=(.036,.085,.125),sis2=(.007,.016,.032),odak=1065,aci=32,cocmax=15,spec=.4,vao_g=1.05,sss=.45); P_.update(kw)
+    goz=(75+45*np.sin(a),-1440,462+20*np.cos(a)); he=(-28,0,416)      # kesecik bütünüyle görünür
+    P_=dict(z0=1300,zl=520,gr=560,gs=2688,gm=(0,20,390),vb=540,vm=(0,60,390),vn=184,lc=(2.05,1.93,1.74),L=norm((-.40,-.92,.52)),Lr=norm((.85,.3,.1)),sis=(.036,.085,.125),sis2=(.007,.016,.032),odak=1415,aci=52,cocmax=15,spec=.4,vao_g=1.05,sss=.45); P_.update(kw)
     img,kt=cek(l,goz,he,50,ss=ss,w=w,h=h,**P_); return img,kt
 if __name__=='__main__':
     import time

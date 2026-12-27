@@ -14,7 +14,7 @@ def noktalar(t,sonuc):
         p=dict(cekirdek=S.NM+S.KN*S.KD+np.array((20,-40,-25)),er=(-2,60,66),golgi=S.GOL+(0,30,40),mito=m[0][0]+S.KNM*2,mito2=m[1][0]+S.KNM*2,lizo=S.SEC[0][0],sentro=S.SEN,rib=(38,-120,20),zar=(470,-150,34),mt=S.YOL[0][len(S.YOL[0])//2])
     elif n==1:
         q,x=S.trna(min(.999,(t/T*S.DON)%1)); p=dict(trna=x,mrna=S.ypt([-38])[0],mrna2=S.ypt([44])[0],protein=S.ez(120),buyuk=(-90,-10,120),kucuk=(40,-10,-100))
-    elif n==2: p=dict(kesecik=(-34,-150,560),mt=(-330,-90,60),sap=(6,0,250),bas=(60,0,150))
+    elif n==2: p=dict(kesecik=(-34+7*np.sin(a+.5),36,524+5*np.cos(a)),sap=(2,0,262))
     else: p={**{a_:b[0] for a_,b in sonuc[2].items()},'zar':(-190,-14,S.ZM),'cark':(0,-28,S.ZM),'f1':(0,-40,-118),'h':(200,0,S.ZM+60)}; g={a_:float(b[1]) for a_,b in sonuc[2].items()}
     r={a_:[round(float(v),1) for v in izdus(k,b)[:2]] for a_,b in p.items()}
     if n==3:

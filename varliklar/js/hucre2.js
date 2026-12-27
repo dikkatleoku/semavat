@@ -6,7 +6,7 @@
 // 6DPV, sarmal sap 1D7M; insan ATP sentazının üç durumu 8H9S, 8H9T, 8H9U. Hücrenin bütünü bir modeldir: organellerin biçimi ve
 // oranları gerçeğe yakındır, yerleşimi temsilîdir; iç görünsün diye zarın üstü, çekirdeğin ve birkaç mitokondrinin kapağı açılmıştır.
 (function () {
-  var W = 904, H = 496, yumusak = Sahne.yumusak, yazi = Sahne.yazi, VERI = window.HUCRE2;
+  var W = 904, H = 496, yumusak = Sahne.yumusak, yazi = Sahne.yazi, VERI = window.HUCRE2, SURUM = '?s=2';      // görüntüler değişince SURUM artırılır
   function ara(a, b, u) { return a + (b - a) * u; }
   var sakin = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dugme = document.getElementById('b-hucre2'), tuval = document.getElementById('c-hucre2'), bolum = document.getElementById('hucre2');
@@ -15,13 +15,13 @@
   var SAHNE = [0, 1, 2, 3].map(function (n) {
     var i = new Image(); return { n: n, ilk: i, video: null, T: VERI[n].T, iz: VERI[n].iz };
   });
-  function ilkKare(n) { if (!SAHNE[n].ilk.src) SAHNE[n].ilk.src = 'varliklar/video/hucre2-' + n + '.webp'; }
+  function ilkKare(n) { if (!SAHNE[n].ilk.src) SAHNE[n].ilk.src = 'varliklar/video/hucre2-' + n + '.webp' + SURUM; }
   function hazirla(n) {
     var s = SAHNE[n], v; ilkKare(n); if (s.video || sakin) return;
     var kucuk = tuval.width && tuval.width < 1320 || navigator.connection && navigator.connection.saveData;      // telefonda küçük boy
     v = s.video = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto';
     v.style.cssText = 'position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-    v.src = 'varliklar/video/hucre2-' + n + (kucuk ? 'k' : '') + '.mp4'; tuval.parentNode.insertBefore(v, tuval);
+    v.src = 'varliklar/video/hucre2-' + n + (kucuk ? 'k' : '') + '.mp4' + SURUM; tuval.parentNode.insertBefore(v, tuval);
   }
   function oynat(n) { hazirla(n); var v = SAHNE[n].video; if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
   function durdur(n) { var v = SAHNE[n].video; if (v && !v.paused) v.pause(); }
@@ -73,9 +73,9 @@
     },
     function (ctx, s) {
       baslik(ctx, 'Motor protein (kinezin)', 'Yükü 8 nanometrelik adımlarla taşır');
-      var p = yer(s, 'kesecik'); cizgi(ctx, p[0] + 193, p[1] + 62, p[0] + 250, p[1] + 52); kutu(ctx, 'protein dolu kesecik', p[0] + 324, p[1] + 48, 15.5, '#ffd3da', 600);
-      p = yer(s, 'sap'); kutu(ctx, 'kinezin', p[0] + 54, p[1] + 26, 15.5, '#ffd9a0', 600);
-      kutu(ctx, 'mikrotübül (taşıma yolu)', 122, 452, 15.5, '#d4f2e2', 600);
+      var p = yer(s, 'kesecik'); cizgi(ctx, p[0] + 116, p[1] - 57, p[0] + 172, p[1] - 73); kutu(ctx, 'protein dolu kesecik', p[0] + 246, p[1] - 78, 15.5, '#ffd3da', 600);
+      p = yer(s, 'sap'); kutu(ctx, 'kinezin', p[0] + 56, p[1] + 8, 15.5, '#ffd9a0', 600);
+      kutu(ctx, 'mikrotübül (taşıma yolu)', 122, 462, 15.5, '#d4f2e2', 600);
       kaynak(ctx, 'Ölçülmüş atom yapıları: PDB 3J8Y, 6DPV · yavaşlatılmış');
     },
     function (ctx, s) {
