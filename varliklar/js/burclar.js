@@ -1,4 +1,4 @@
-// 3. sayfa: Güneş yıl boyunca hangi burçların önünden geçer?
+// Güneş yıl boyunca hangi burçların önünden geçer?
 // Bakış Dünya'nın hemen arkasından Güneş'e doğrudur ve Dünya ile birlikte döner: Güneş'in arkasındaki takımyıldızlar sırayla geçer.
 // Takvim bugünden başlar, 1 saniye = 1 hafta. Tıklayınca (ve her yılın sonunda kendiliğinden) gökyüzü 2000 yıl öncesine kayar,
 // yine tıklayınca bugüne döner.

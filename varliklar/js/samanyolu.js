@@ -1,4 +1,4 @@
-// 1. sayfa: Samanyolu ve içinde Güneş sistemi.
+// Samanyolu ve içinde Güneş sistemi.
 // Galaksi, araclar/samanyolu_dokusu.py'nin ürettiği dokudur; burada eğik bakılarak döndürülür. Güneş sisteminin yeri
 // dokudaki gerçek yeridir (merkezden 8,2 kpc, Orion kolu). Açılışta yalnız galaksi görünür: Güneş'in yerindeki
 // atan daireye tıklanınca büyüteç açılır (yine tıklanınca kapanır); büyütece tıklanınca Güneş sistemi bütün alanı kaplar.

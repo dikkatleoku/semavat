@@ -1,4 +1,4 @@
-// 2. sayfa: gökyüzünün en meşhur takımyıldızları.
+// Gökyüzünün en meşhur takımyıldızları.
 // Sekiz takımyıldız sırayla gösterilir; bakış, gerçek gökyüzünde birinden ötekine kayar. Görselin sağ yarısına dokununca sonraki,
 // sol yarısına dokununca önceki gelir. Hiç dokunulmazsa sıra kendiliğinden ilerler; ilk dokunuştan sonra yalnız dokununca değişir.
 // Yıldızların yerleri, parlaklıkları ve renkleri gerçektir (Hipparcos; gokyuzu.js). Çizgiler yaygın kullanılan şekillerdir.
