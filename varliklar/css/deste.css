@@ -5,7 +5,8 @@
 @font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: swap; src: url(../font/source-sans-3-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
 @font-face { font-family: "Amiri"; font-weight: 400; font-display: swap; src: url(../font/amiri-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 
-:root { --murekkep: #222; --soluk: #666; --cizgi: #e6e6e6; --mavi: #457b9d; --altin: #a8740a; color-scheme: light; }
+:root { --murekkep: #222; --soluk: #666; --cizgi: #e6e6e6; --mavi: #457b9d; --altin: #a8740a; color-scheme: light;
+  --r-mor: #6b46c1; --r-gunes: #b4530a; --r-mavi: #1a62c4; --r-alan: #0a7a74; --r-proton: #c43a1f; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: var(--murekkep); background: #fff; min-height: 100svh; display: flex; flex-direction: column; }
@@ -18,6 +19,8 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 .kart > * { margin-inline: 2.8cqw; }
 .baslik { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; min-height: calc(clamp(40px, 4.4cqw, 64px) + 1.1cqw + 1px); padding-block: .55cqw; border-bottom: 1px solid var(--cizgi); }
 .baslik h1 { margin: 0; font-size: clamp(1.02rem, 2.4cqw, 2.3rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+/* başlıkta öne çıkan ifadeler; telefonda koyu zemin için açık tonları aşağıda */
+.renk-mor { color: var(--r-mor); } .renk-gunes { color: var(--r-gunes); } .renk-mavi { color: var(--r-mavi); } .renk-alan { color: var(--r-alan); } .renk-proton { color: var(--r-proton); }
 
 .sahne { position: relative; margin-block: 1.2cqw 2.2cqw; aspect-ratio: 904 / 496; border-radius: 12px; overflow: hidden; background: #070d22; }
 .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -102,6 +105,7 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
    --gen, --yuk: yatay duran sayfanın genişliği, yüksekliği. Telefon dikken sayfa çeyrek tur döndürülür (aşağıda).
    Tam ekran yalnız düğmesine basılınca açılır (nedeni deste.js'te). */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse), (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
+  :root { --r-mor: #c9b0ff; --r-gunes: #ffbd59; --r-mavi: #8fc7ff; --r-alan: #74e3d4; --r-proton: #ffa183; }
   :root { --gen: 100vw; --yuk: 100vh; --bas: 38px; --serit: max(44px, env(safe-area-inset-left), env(safe-area-inset-right)); --alt: max(8px, env(safe-area-inset-bottom));
     --en: min(var(--gen) - 2 * var(--serit), (var(--yuk) - var(--bas)) * 904 / 496); --yan: calc((var(--gen) - var(--en)) / 2 - 43px); }
   html { background: #050918; overflow: hidden; overscroll-behavior: none; }
