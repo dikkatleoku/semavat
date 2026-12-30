@@ -3,8 +3,10 @@
 #include <string.h>
 #include <math.h>
 #include <stdint.h>
+#ifndef W
 #define W 1440
 #define H 792
+#endif
 #define FPS 24
 #define PI 3.14159265f
 typedef struct { float x, y, z; } V;

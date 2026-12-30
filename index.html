@@ -12,13 +12,32 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dikkatle Oku">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="varliklar/img/samanyolu.webp" as="image">
+<link rel="preload" href="varliklar/video/evren.webp?s=1" as="image">
 <link rel="stylesheet" href="varliklar/css/deste.css?s=17">
 </head>
 <body>
 <main id="deste" class="deste">
 
-  <!-- 1 · Samanyolu — görsel: varliklar/js/samanyolu.js -->
+  <!-- 1 · Big Bang'den bugüne evren — görsel: varliklar/js/evren.js, video: varliklar/video/evren.mp4 -->
+  <section class="slayt" id="evren">
+    <div class="kart">
+      <div class="baslik">
+        <h1><span class="renk-gunes">Big Bang</span>’den bugüne <span class="renk-mor">evren</span></h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-evren" aria-label="Âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-evren" role="img" aria-label="Evrenin 13,8 milyar yıllık tarihi tek görselde, soldan sağa: Büyük Patlama, ilk 5 dakikada hidrojen ve helyum çekirdekleri, 380.000. yılda ilk ışık, 200 milyon yıl dolayında ilk yıldızlar, 400 milyon yıl dolayında ilk galaksiler, 9,2 milyar yılda Güneş ve Dünya, 13,8 milyar yılda bugün. Şekil sağa doğru açılır: evren genişlemektedir."></canvas>
+        <aside class="isim" id="isim-evren">
+          <div class="isim-yazi">
+            <p>Göğü, gücümüzle Biz kurduk; şüphesiz biz onu genişleticiyiz. <i>(Zâriyât, 47)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl">وَٱلسَّمَآءَ بَنَيْنَـٰهَا بِأَيْي۟دٍ وَإِنَّا لَمُوسِعُونَ</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Samanyolu — görsel: varliklar/js/samanyolu.js -->
   <section class="slayt" id="samanyolu">
     <div class="kart">
       <div class="baslik">
@@ -40,7 +59,7 @@
     </div>
   </section>
 
-  <!-- 2 · Güneş ve gezegenlerin boyutları — görsel: varliklar/js/gezegenler.js -->
+  <!-- 3 · Güneş ve gezegenlerin boyutları — görsel: varliklar/js/gezegenler.js -->
   <section class="slayt" id="gezegenler">
     <div class="kart">
       <div class="baslik">
@@ -60,7 +79,7 @@
     </div>
   </section>
 
-  <!-- 3 · Ünlü takımyıldızlar — görsel: varliklar/js/takimyildiz.js -->
+  <!-- 4 · Ünlü takımyıldızlar — görsel: varliklar/js/takimyildiz.js -->
   <section class="slayt" id="takimyildiz">
     <div class="kart">
       <div class="baslik">
@@ -81,7 +100,7 @@
     </div>
   </section>
 
-  <!-- 4 · Burçlar — görsel: varliklar/js/burclar.js -->
+  <!-- 5 · Burçlar — görsel: varliklar/js/burclar.js -->
   <section class="slayt" id="burclar">
     <div class="kart">
       <div class="baslik">
@@ -101,7 +120,7 @@
     </div>
   </section>
 
-  <!-- 5 · Atmosferin tabakaları — görsel: varliklar/js/atmosfer.js -->
+  <!-- 6 · Atmosferin tabakaları — görsel: varliklar/js/atmosfer.js -->
   <section class="slayt" id="atmosfer">
     <div class="kart">
       <div class="baslik">
@@ -122,7 +141,7 @@
     </div>
   </section>
 
-  <!-- 6 · Dünyada manyetik alan nasıl oluşur? — görsel: varliklar/js/manyetik-alan.js (mr-ders'ten) -->
+  <!-- 7 · Dünyada manyetik alan nasıl oluşur? — görsel: varliklar/js/manyetik-alan.js (mr-ders'ten) -->
   <section class="slayt" id="manyetik-alan">
     <div class="kart">
       <div class="baslik">
@@ -141,7 +160,7 @@
     </div>
   </section>
 
-  <!-- 7 · Manyetik alan Güneş rüzgârını nasıl saptırır? — görsel: varliklar/js/gunes-ruzgari.js (mr-ders'ten) -->
+  <!-- 8 · Manyetik alan Güneş rüzgârını nasıl saptırır? — görsel: varliklar/js/gunes-ruzgari.js (mr-ders'ten) -->
   <section class="slayt" id="gunes-ruzgari">
     <div class="kart">
       <div class="baslik">
@@ -160,7 +179,7 @@
     </div>
   </section>
 
-  <!-- 8 · Manyetik alan protonları döndürür (presesyon) — görsel: varliklar/js/proton.js (mr-ders'ten) -->
+  <!-- 9 · Manyetik alan protonları döndürür (presesyon) — görsel: varliklar/js/proton.js (mr-ders'ten) -->
   <section class="slayt" id="proton">
     <div class="kart">
       <div class="baslik">
@@ -174,27 +193,6 @@
             <p>Göklerdeki ve yerdeki her şey Allah’ı tespih eder. <i>(Saf, 1)</i></p>
           </div>
           <div class="isim-ar" lang="ar" dir="rtl">سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ</div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 · Big Bang'den bugüne evren — görsel: varliklar/js/evren.js, videolar: varliklar/video -->
-  <section class="slayt" id="evren">
-    <div class="kart">
-      <div class="baslik">
-        <h1><span class="renk-gunes">Big Bang</span>’den bugüne <span class="renk-mor">evren</span></h1>
-        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-evren" aria-label="Âyeti göster ya da gizle"></button>
-      </div>
-      <div class="sahne">
-        <canvas id="c-evren" role="img" aria-label="Hareketli görsel: evrenin 13,8 milyar yıllık tarihi yedi aşamada gösterilir: Büyük Patlama, ilk dakikalar, ilk ışık, ilk yıldızlar, ilk galaksiler, Güneş ve Dünya, bugün. Alttaki çizgi, geçen zamanı gerçek oranıyla gösterir. Görselin sağına dokununca sonraki, soluna dokununca önceki aşama gelir."></canvas>
-        <button class="mercek yarim" id="b-evren-geri" type="button" aria-label="Önceki aşama"></button>
-        <button class="mercek yarim sag" id="b-evren-ileri" type="button" aria-label="Sonraki aşama"></button>
-        <aside class="isim" id="isim-evren">
-          <div class="isim-yazi">
-            <p>Göğü, gücümüzle Biz kurduk; şüphesiz biz onu genişleticiyiz. <i>(Zâriyât, 47)</i></p>
-          </div>
-          <div class="isim-ar" lang="ar" dir="rtl">وَٱلسَّمَآءَ بَنَيْنَـٰهَا بِأَيْي۟دٍ وَإِنَّا لَمُوسِعُونَ</div>
         </aside>
       </div>
     </div>
@@ -219,8 +217,7 @@
 <script src="varliklar/js/manyetik-alan.js?s=2"></script>
 <script src="varliklar/js/gunes-ruzgari.js?s=2"></script>
 <script src="varliklar/js/proton.js?s=2"></script>
-<script src="varliklar/js/evrenveri.js?s=1"></script>
-<script src="varliklar/js/evren.js?s=1"></script>
+<script src="varliklar/js/evren.js?s=2"></script>
 <script src="varliklar/js/muzik.js?s=8"></script>
 </body>
 </html>
