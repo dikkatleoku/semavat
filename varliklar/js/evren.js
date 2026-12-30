@@ -1,4 +1,4 @@
-// Big Bang'den bugüne evren, tek görselde.
+// Büyük Patlama'dan günümüze evren, tek görselde.
 // Soldan sağa zaman akar: solda sıcak ve küçük başlangıç, sağda bugün. Şeklin sağa doğru açılması evrenin genişlemesidir.
 // Görüntü önceden hesaplanmış, kesintisiz dönen 12 saniyelik bir videodur (varliklar/video/evren*, araclar/evren üretir), fotoğraf değildir;
 // yazılar burada üstüne yazılır. Kozmik ağ, 3 milyon parçacıkla yapılan bir kütle çekimi hesabıdır.
